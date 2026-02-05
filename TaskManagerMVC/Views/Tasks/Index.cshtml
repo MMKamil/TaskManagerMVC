@@ -1,0 +1,10 @@
+﻿@model IEnumerable<TaskManagerMVC.Models.TaskItem>
+
+<h2>Tasks</h2>
+
+<ul>
+@foreach (var task in Model)
+    {
+        <li>@task.Title</li>
+    }
+</ul>

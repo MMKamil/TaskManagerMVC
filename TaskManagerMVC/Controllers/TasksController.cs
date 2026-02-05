@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using TaskManagerMVC.Data;
+using System.Linq;
+
+namespace TaskManagerMVC.Controllers
+{
+    public class TasksController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public TasksController(ApplicationDbContext context)
+
+        { 
+            _context = context;
+        }
+        public IActionResult Index()
+        {
+            var tasks = _context.Tasks.ToList();
+            return View(tasks);
+
+        }
+    }
+}
